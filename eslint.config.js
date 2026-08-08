@@ -15,7 +15,21 @@ export default [
       prettier: pluginPrettier
     },
     rules: {
-      'prettier/prettier': 'error'
+      'prettier/prettier': 'error',
+      'vue/multi-word-component-names': [
+        'error',
+        {
+          ignores: [
+            'Header',
+            'Footer',
+            'index',
+            'Intro',
+            'Skills',
+            'Projects',
+            '[name]'
+          ]
+        }
+      ]
     },
     settings: {
       react: {

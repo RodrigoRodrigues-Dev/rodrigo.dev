@@ -5,6 +5,6 @@
   <SectionIntro />
   <SectionSkills />
   <SectionProjects />
-  <SectionContact />
+  <SectionContactForm />
   <LayoutFooter />
 </template>
