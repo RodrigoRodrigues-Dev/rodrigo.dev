@@ -15,7 +15,7 @@ export default defineNuxtConfig({
       }
     }
   },
-  modules: ['@nuxt/icon', '@vercel/analytics'],
+  modules: ['@nuxt/icon', '@vercel/analytics', '@nuxt/eslint'],
   plugins: [
     '~/plugins/pinia.js'
   ]

@@ -1,7 +1,21 @@
 import { defineStore } from 'pinia';
+import type { Project, ProjectTechnology } from '~/types/project';
+
+interface ProjectState {
+  imageUrl: string | null;
+  title: string | null;
+  imagePageUrl: string | null;
+  technologies: ProjectTechnology[] | null;
+  vercelUrl: string | null;
+  githubUrl: string | null;
+  logoUrl: string | null;
+  year: number | null;
+  category: string | null;
+  description: string | null;
+}
 
 export const useProjectStore = defineStore('project', {
-  state: () => ({
+  state: (): ProjectState => ({
     imageUrl: null,
     title: null,
     imagePageUrl: null,
@@ -14,8 +28,8 @@ export const useProjectStore = defineStore('project', {
     description: null
   }),
   actions: {
-    setProjectProps(projectData) {
-      this.imageUrl = projectData.imageURL;
+    setProjectProps(projectData: Project): void {
+      this.imageUrl = projectData.imageUrl;
       this.title = projectData.title;
       this.imagePageUrl = projectData.imagePageUrl;
       this.technologies = projectData.technologies;
