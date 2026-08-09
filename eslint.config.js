@@ -1,42 +1,26 @@
-import globals from 'globals';
-import pluginJs from '@eslint/js';
-import pluginVue from 'eslint-plugin-vue';
+import withNuxt from './.nuxt/eslint.config.mjs';
 import eslintConfigPrettier from 'eslint-config-prettier';
 import pluginPrettier from 'eslint-plugin-prettier';
 
-/** @type {import('eslint').Linter.Config[]} */
-export default [
-  { files: ['**/*.{js,mjs,cjs,vue}'] },
-  { languageOptions: { globals: globals.browser } },
-  pluginJs.configs.recommended,
-  ...pluginVue.configs['flat/essential'],
-  {
-    plugins: {
-      prettier: pluginPrettier
-    },
-    rules: {
-      'prettier/prettier': 'error',
-      'vue/multi-word-component-names': [
-        'error',
-        {
-          ignores: [
-            'Header',
-            'Footer',
-            'index',
-            'Intro',
-            'Skills',
-            'Projects',
-            '[name]'
-          ]
-        }
-      ]
-    },
-    settings: {
-      react: {
-        version: 'detect'
-      }
-    }
+export default withNuxt({
+  plugins: {
+    prettier: pluginPrettier
   },
-  eslintConfigPrettier,
-  { ignores: ['.nuxt/**'] }
-];
+  rules: {
+    'prettier/prettier': 'error',
+    'vue/multi-word-component-names': [
+      'error',
+      {
+        ignores: [
+          'Header',
+          'Footer',
+          'index',
+          'Intro',
+          'Skills',
+          'Projects',
+          '[name]'
+        ]
+      }
+    ]
+  }
+}).append(eslintConfigPrettier);

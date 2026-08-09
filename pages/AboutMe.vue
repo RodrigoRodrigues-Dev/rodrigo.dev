@@ -71,7 +71,7 @@
           </div>
         </div>
       </div>
-      <ContactSection class="about-me__contact-section" />
+      <SectionContact class="about-me__contact-section" />
       <LayoutFooter class="about-me__footer" />
     </div>
     <div class="about-me__loading-text">Carregando...</div>

@@ -1,7 +1,7 @@
 <template>
   <header class="header">
     <RouterLink to="/">
-      <img class="header__logo" src="/public/images/Logo.webp" alt="" />
+      <img class="header__logo" src="/images/Logo.webp" alt="" />
     </RouterLink>
 
     <nav class="header__right">
