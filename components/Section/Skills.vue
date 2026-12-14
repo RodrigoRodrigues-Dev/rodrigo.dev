@@ -54,7 +54,7 @@ const skillsList = [
   { name: 'React', icon: 'mdi:react' },
   { name: 'Next.js', icon: 'cib:next-js' },
   { name: 'Vue.js', icon: 'mdi:vuejs' },
-  { name: 'Nuxt.js', icon: 'lineicons:nuxt' },
+  { name: 'Nuxt.js', icon: 'simple-icons:nuxt' },
   { name: 'JavaScript', icon: 'mdi:language-javascript' },
   { name: 'TypeScript', icon: 'mdi:language-typescript' },
   { name: 'Redux', icon: 'tabler:brand-redux' },

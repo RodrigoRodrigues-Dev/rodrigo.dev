@@ -2,26 +2,12 @@
 import { gsap } from 'gsap';
 import { onBeforeUnmount } from 'vue';
 import type { Project } from '~/types/project';
-import { useProjectStore } from '~/stores/projectStore';
-import { useRouter } from 'vue-router';
 
 defineProps<{
   project: Project;
 }>();
 
-const projectStore = useProjectStore();
-const router = useRouter();
 const animationsMap = new Map<HTMLElement, gsap.core.Tween>();
-
-// ==================== NAVIGATION ====================
-const navigateToProject = (projectItem: Project): void => {
-  projectStore.setProjectProps(projectItem);
-
-  router.push({
-    name: 'Projects-name',
-    params: { name: projectItem.title }
-  });
-};
 
 // ==================== ANIMATIONS ====================
 const createCardAnimation = (element: HTMLElement): gsap.core.Tween | null => {
@@ -71,9 +57,9 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div
+  <NuxtLink
     class="project__card"
-    @click="navigateToProject(project)"
+    :to="{ name: 'Projects-name', params: { name: project.routeName } }"
     @mouseenter="handleCardMouseEnter"
     @mouseleave="handleCardMouseLeave"
   >
@@ -86,7 +72,11 @@ onBeforeUnmount(() => {
       <h3 class="project__description-title">{{ project.title }}</h3>
       <ul class="project__technologies">
         <li v-for="tech in project.technologies" :key="tech.name">
-          <Icon class="project__tech-icon" :name="tech.icon" />
+          <Icon
+            class="project__tech-icon"
+            :name="tech.icon"
+            :aria-label="tech.name"
+          />
         </li>
       </ul>
     </div>
@@ -94,7 +84,7 @@ onBeforeUnmount(() => {
       <p>{{ project.title }}</p>
       <p>{{ project.title }}</p>
     </div>
-  </div>
+  </NuxtLink>
 </template>
 
 <style lang="scss" scoped>

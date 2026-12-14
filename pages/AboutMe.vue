@@ -77,9 +77,9 @@
     <div class="about-me__loading-text">Carregando...</div>
     <div class="about-me__overlay">
       <div
-        class="about-me__block"
         v-for="n in 20"
         :key="n"
+        class="about-me__block"
         :class="'about-me__block--' + n"
       ></div>
     </div>
@@ -90,6 +90,10 @@
 <script setup>
 import { ref, onMounted, onBeforeMount } from 'vue';
 import { gsap } from 'gsap';
+
+useHead({
+  link: [{ rel: 'canonical', href: 'https://rodrigors.dev/AboutMe' }]
+});
 
 const isLoading = ref(true);
 

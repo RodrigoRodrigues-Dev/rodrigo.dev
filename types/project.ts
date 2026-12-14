@@ -11,6 +11,8 @@ export interface ProjectHighlight {
 export interface Project {
   id: number;
   title: string;
+  routeName: string;
+  sortOrder: number;
   year: number;
   category: string;
   description: string;
@@ -22,4 +24,10 @@ export interface Project {
   logoUrl: string;
   technologies: ProjectTechnology[];
   link?: string;
+}
+
+export interface ProjectCatalog {
+  projects: Project[];
+  source: 'sanity' | 'snapshot';
+  authoritative: boolean;
 }

@@ -28,7 +28,8 @@ const currentColor = ref('#ffffff');
  */
 const calculateScrollProgress = () => {
   const scrollTop = window.scrollY;
-  const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const documentHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
   return (scrollTop / documentHeight) * 100;
 };
 
@@ -39,7 +40,10 @@ const calculateScrollProgress = () => {
  */
 const getColorForProgress = (scrollProgress) => {
   for (let i = 0; i < PROGRESS_COLORS.length - 1; i++) {
-    if (scrollProgress >= PROGRESS_COLORS[i].threshold && scrollProgress < PROGRESS_COLORS[i + 1].threshold) {
+    if (
+      scrollProgress >= PROGRESS_COLORS[i].threshold &&
+      scrollProgress < PROGRESS_COLORS[i + 1].threshold
+    ) {
       return PROGRESS_COLORS[i].color;
     }
   }
