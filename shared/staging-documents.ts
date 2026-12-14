@@ -39,3 +39,47 @@ export async function stagingDocuments(raw: unknown) {
     }))
   );
 }
+
+type PortfolioDocument = Awaited<ReturnType<typeof stagingDocuments>>[number];
+
+function canonical(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value)
+        .filter(([key]) => !['_rev', '_createdAt', '_updatedAt'].includes(key))
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([key, item]) => [key, canonical(item)])
+    );
+  }
+  return value;
+}
+
+export function sameDocument(actual: unknown, expected: PortfolioDocument) {
+  return (
+    JSON.stringify(canonical(actual)) === JSON.stringify(canonical(expected))
+  );
+}
+
+// Fail closed on a divergent source or destination; do not touch revisions of
+// documents that are already identical to the approved catalog.
+export function missingDocuments(
+  expected: PortfolioDocument[],
+  existing: unknown[]
+): PortfolioDocument[] {
+  for (const item of existing) {
+    if (!item || typeof item !== 'object')
+      throw new Error('Documento inválido.');
+    const id = (item as { _id?: string })._id;
+    const match = expected.find((doc) => doc._id === id);
+    if (!match || !sameDocument(item, match)) {
+      throw new Error(
+        'Catálogo existente diverge do aprovado; nenhuma escrita.'
+      );
+    }
+  }
+  return expected.filter(
+    (doc) =>
+      !existing.some((item) => (item as { _id?: string })._id === doc._id)
+  );
+}

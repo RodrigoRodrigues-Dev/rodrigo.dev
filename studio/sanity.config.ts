@@ -3,12 +3,8 @@ import { structureTool } from 'sanity/structure';
 import { schemaTypes } from './schemaTypes';
 import { PortfolioImport } from './tools/PortfolioImport';
 
-export default defineConfig({
-  name: 'portfolio-staging',
-  title: 'Portfólio — homologação',
+const common = {
   projectId: 'q33ckdsi',
-  dataset: 'staging',
-  plugins: [structureTool()],
   schema: { types: schemaTypes },
   tools: [
     {
@@ -17,4 +13,23 @@ export default defineConfig({
       component: PortfolioImport
     }
   ]
-});
+};
+
+export default defineConfig([
+  {
+    ...common,
+    name: 'portfolio-staging',
+    title: 'Portfólio — homologação',
+    basePath: '/staging',
+    dataset: 'staging',
+    plugins: [structureTool()]
+  },
+  {
+    ...common,
+    name: 'portfolio-production',
+    title: 'Portfólio — produção',
+    basePath: '/production',
+    dataset: 'production',
+    plugins: [structureTool()]
+  }
+]);

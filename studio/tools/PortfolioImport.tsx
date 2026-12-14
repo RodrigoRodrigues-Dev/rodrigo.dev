@@ -3,11 +3,10 @@ import { useClient } from 'sanity';
 import approved from '../../recovery/approved-sanity-projects.json';
 import {
   stagingDocuments,
+  missingDocuments,
   STAGING_DATASET,
   STAGING_PROJECT_ID
 } from '../../shared/staging-documents.ts';
-
-type Existing = { _id: string; id: number; routeName: string };
 
 export function PortfolioImport() {
   const client = useClient({ apiVersion: '2025-05-15' }).withConfig({
@@ -15,9 +14,10 @@ export function PortfolioImport() {
     perspective: 'published'
   });
   const config = client.config();
+  const production = config.dataset === 'production';
   const allowed =
     config.projectId === STAGING_PROJECT_ID &&
-    config.dataset === STAGING_DATASET;
+    (config.dataset === STAGING_DATASET || production);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState('');
   const [failed, setFailed] = useState(false);
@@ -29,33 +29,31 @@ export function PortfolioImport() {
     setResult('Validando catálogo aprovado e identidades...');
     try {
       const docs = await stagingDocuments(approved);
-      const existing = await client.fetch<Existing[]>(
-        '*[_type == "project"]{_id,id,routeName}'
-      );
-      if (
-        docs.some((doc) =>
-          existing.some(
-            (item) =>
-              item._id !== doc._id &&
-              (item.id === doc.id ||
-                item.routeName?.toLowerCase() === doc.routeName.toLowerCase())
-          )
-        )
-      ) {
-        throw new Error('Conflito de ID ou rota com documento existente.');
+      const query = '*[_type == "project"]';
+      if (production) {
+        const source = await client
+          .withConfig({ dataset: STAGING_DATASET })
+          .fetch<unknown[]>(query);
+        if (missingDocuments(docs, source).length !== 0)
+          throw new Error(
+            'Homologação incompleta: nenhuma escrita em produção.'
+          );
       }
-      let transaction = client.transaction();
-      for (const doc of docs) transaction = transaction.createIfNotExists(doc);
-      await transaction.commit({ visibility: 'sync' });
-      const ids = docs.map((doc) => doc._id);
-      const confirmed = await client.fetch<string[]>(
-        '*[_type == "project" && _id in $ids]._id',
-        { ids }
-      );
-      if (confirmed.length !== docs.length)
-        throw new Error('Quantidade confirmada diverge do catálogo.');
+      const existing = await client.fetch<unknown[]>(query);
+      const missing = missingDocuments(docs, existing);
+      if (missing.length) {
+        let transaction = client.transaction();
+        for (const doc of missing)
+          transaction = transaction.createIfNotExists(doc);
+        await transaction.commit({ visibility: 'sync' });
+      }
+      const confirmed = await client.fetch<unknown[]>(query);
+      if (missingDocuments(docs, confirmed).length !== 0)
+        throw new Error(
+          'Quantidade ou conteúdo confirmado diverge do catálogo.'
+        );
       setResult(
-        `${confirmed.length}/${docs.length} documentos presentes no staging. Nenhum documento existente foi sobrescrito.`
+        `${confirmed.length}/${docs.length} registros confirmados em ${config.dataset}. ${missing.length} criados; nenhum sobrescrito.`
       );
     } catch (error) {
       setFailed(true);
@@ -68,24 +66,29 @@ export function PortfolioImport() {
   }
   return (
     <main style={{ maxWidth: 720, margin: '32px auto', padding: 24 }}>
-      <h1>Importação de homologação</h1>
+      <h1>Importação de {production ? 'produção' : 'homologação'}</h1>
       <p>
-        Projeto q33ckdsi · dataset staging. A importação usa a sessão
-        autenticada do Studio.
+        Projeto q33ckdsi · dataset {config.dataset}. Operação pela sessão
+        autenticada.
       </p>
       <p>
-        Quatro documentos reconstruídos, 12 arquivos Cloudinary validados; as
-        capturas de página de Nike e Cooks Delight são substitutas aprovadas
-        para homologação.
+        Quatro documentos reconstruídos e 12 imagens Cloudinary verificadas. As
+        capturas de Nike e Cooks Delight são substitutas.
       </p>
       <ol>
         {approved.map((project) => (
           <li key={project.id}>{project.title}</li>
         ))}
       </ol>
+      {production && (
+        <p>
+          Produção: a origem staging precisa coincidir integralmente com o
+          catálogo aprovado. Bloqueia divergências e documentos incompletos.
+        </p>
+      )}
       <p>
-        Operação idempotente: createIfNotExists, sem substituir edições e sem
-        escrita em produção.
+        Cria apenas documentos ausentes e não sobrescreve nem altera as revisões
+        dos existentes.
       </p>
       <button
         style={{ padding: '12px 18px', fontWeight: 600, cursor: 'pointer' }}
@@ -93,12 +96,14 @@ export function PortfolioImport() {
         disabled={!allowed || busy}
         onClick={importProjects}
       >
-        {busy ? 'Importando…' : 'Importar catálogo aprovado'}
+        {busy
+          ? 'Importando…'
+          : production
+            ? 'Publicar catálogo aprovado em production'
+            : 'Importar catálogo aprovado em staging'}
       </button>
       {!allowed && (
-        <p role="alert">
-          Bloqueado: projeto ou dataset diferente do staging autorizado.
-        </p>
+        <p role="alert">Bloqueado: projeto ou dataset não autorizado.</p>
       )}
       <p role={failed ? 'alert' : 'status'}>{result}</p>
     </main>

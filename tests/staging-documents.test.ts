@@ -33,3 +33,18 @@ test('staging payload has deterministic ids and nested _keys', async () => {
 test('staging payload fails closed on missing Cloudinary data', async () => {
   await assert.rejects(stagingDocuments([{ ...input[0], imagePageUrl: null }]));
 });
+
+test('production import skips identical records and refuses drift', async () => {
+  const { missingDocuments } = await import('../shared/staging-documents.ts');
+  const docs = await stagingDocuments(input);
+  assert.deepEqual(missingDocuments(docs, []), docs);
+  assert.deepEqual(
+    missingDocuments(docs, [{ ...docs[0], _rev: 'opaque' }]),
+    docs.slice(1)
+  );
+  assert.deepEqual(missingDocuments(docs, docs), []);
+  assert.throws(() =>
+    missingDocuments(docs, [{ ...docs[0], title: 'divergente' }])
+  );
+  assert.throws(() => missingDocuments(docs, [{ ...docs[0], _id: 'other' }]));
+});
