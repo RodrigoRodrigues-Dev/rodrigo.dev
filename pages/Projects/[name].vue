@@ -13,6 +13,9 @@
         ref="pageImage"
         class="project-detail__page-image"
         :src="projectPageImage"
+        :width="project.imagePageWidth"
+        :height="project.imagePageHeight"
+        fetchpriority="high"
         :alt="`Captura de tela de ${projectName}`"
         @load="onImageLoad"
       />
@@ -251,14 +254,14 @@ function onImageLoad(event) {
 
       gsap.fromTo(
         '.project-detail__info',
-        { height: 0, opacity: 0 },
-        { height: 'auto', opacity: 1, duration: 0.6, delay: 0.3 }
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, delay: 0.3 }
       );
 
       gsap.fromTo(
         '.project-detail__links',
-        { height: 0, opacity: 0 },
-        { height: 'auto', opacity: 1, duration: 0.6, delay: 0.3 }
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, delay: 0.3 }
       );
     });
   });
@@ -367,6 +370,7 @@ onBeforeUnmount(() => {
 
   &__page-image {
     width: 100%;
+    height: auto;
   }
 
   &__divider-row {

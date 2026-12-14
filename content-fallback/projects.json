@@ -39,7 +39,9 @@
         "name": "Sass",
         "icon": "simple-icons:sass"
       }
-    ]
+    ],
+    "imagePageWidth": 1912,
+    "imagePageHeight": 4398
   },
   {
     "id": 2,
@@ -85,7 +87,9 @@
         "name": "Chart.js",
         "icon": "simple-icons:chartdotjs"
       }
-    ]
+    ],
+    "imagePageWidth": 1912,
+    "imagePageHeight": 1290
   },
   {
     "id": 3,
@@ -123,7 +127,9 @@
         "name": "Axios",
         "icon": "simple-icons:axios"
       }
-    ]
+    ],
+    "imagePageWidth": 1912,
+    "imagePageHeight": 1976
   },
   {
     "id": 4,
@@ -165,6 +171,8 @@
         "name": "Styled Components",
         "icon": "simple-icons:styledcomponents"
       }
-    ]
+    ],
+    "imagePageWidth": 1791,
+    "imagePageHeight": 5000
   }
 ]

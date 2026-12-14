@@ -29,6 +29,8 @@ const project = defineType({
     ...(['imageUrl','imagePageUrl','logoUrl'] as const).map(name => defineField({
       name, type:'url', validation: r => r.required().custom(v => cloudinaryUrl(v) || 'URL HTTPS pública do Cloudinary obrigatória')
     })),
+    defineField({ name:'imagePageWidth', type:'number', validation:r=>r.required().integer().positive() }),
+    defineField({ name:'imagePageHeight', type:'number', validation:r=>r.required().integer().positive() }),
     ...(['vercelUrl','githubUrl'] as const).map(name => defineField({name, type:'url', validation: r => r.required().uri({scheme:['https']})})),
     defineField({ name:'link', type:'url', validation: r => r.uri({scheme:['https']}) }),
     defineField({ name:'technologies', type:'array', of:[defineArrayMember({type:'technology'})], validation:r => r.required().min(1) })

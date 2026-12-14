@@ -41,7 +41,9 @@
       }
     ],
     "provenance": "Reconstructed from public README/package.json, first Git commit, Vercel production domains and historical portfolio assets. IDs/order/categories/descriptions/route casing reconstructed, not original Mokky values.",
-    "status": "pending_cloudinary_and_review"
+    "status": "pending_cloudinary_and_review",
+    "imagePageWidth": null,
+    "imagePageHeight": null
   },
   {
     "id": 2,
@@ -89,7 +91,9 @@
       }
     ],
     "provenance": "Reconstructed from public README/package.json, first Git commit, Vercel production domains and historical portfolio assets. IDs/order/categories/descriptions/route casing reconstructed, not original Mokky values.",
-    "status": "pending_cloudinary_and_review"
+    "status": "pending_cloudinary_and_review",
+    "imagePageWidth": null,
+    "imagePageHeight": null
   },
   {
     "id": 3,
@@ -129,7 +133,9 @@
       }
     ],
     "provenance": "Reconstructed from public README/package.json, first Git commit, Vercel production domains and historical portfolio assets. IDs/order/categories/descriptions/route casing reconstructed, not original Mokky values.",
-    "status": "pending_cloudinary_and_review"
+    "status": "pending_cloudinary_and_review",
+    "imagePageWidth": null,
+    "imagePageHeight": null
   },
   {
     "id": 4,
@@ -173,6 +179,8 @@
       }
     ],
     "provenance": "Reconstructed from public README/package.json, first Git commit, Vercel production domains and historical portfolio assets. IDs/order/categories/descriptions/route casing reconstructed, not original Mokky values.",
-    "status": "pending_cloudinary_and_review"
+    "status": "pending_cloudinary_and_review",
+    "imagePageWidth": null,
+    "imagePageHeight": null
   }
 ]

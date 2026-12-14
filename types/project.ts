@@ -19,6 +19,8 @@ export interface Project {
   highlights: ProjectHighlight[];
   imageUrl: string;
   imagePageUrl: string;
+  imagePageWidth: number;
+  imagePageHeight: number;
   vercelUrl: string;
   githubUrl: string;
   logoUrl: string;

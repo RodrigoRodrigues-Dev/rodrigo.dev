@@ -68,6 +68,10 @@ export function validateProject(
     text(value.description) &&
     image(value.imageUrl) &&
     image(value.imagePageUrl) &&
+    integer(value.imagePageWidth) &&
+    value.imagePageWidth > 0 &&
+    integer(value.imagePageHeight) &&
+    value.imagePageHeight > 0 &&
     image(value.logoUrl) &&
     httpsUrl(value.vercelUrl) &&
     httpsUrl(value.githubUrl) &&
