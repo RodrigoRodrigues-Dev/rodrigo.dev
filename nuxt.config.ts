@@ -16,7 +16,28 @@ export default defineNuxtConfig({
     }
   },
   modules: ['@nuxt/icon', '@vercel/analytics', '@nuxt/eslint'],
-  plugins: [
-    '~/plugins/pinia.js'
-  ]
-})
+  typescript: {
+    tsConfig: {
+      exclude: ['../studio/**'],
+      compilerOptions: { allowImportingTsExtensions: true }
+    }
+  },
+  runtimeConfig: {
+    contentSource: process.env.VERCEL_ENV === 'preview' ? 'sanity' : 'snapshot',
+    sanityProjectId: 'q33ckdsi',
+    sanityDataset: 'staging',
+    allowIndexing: false
+  },
+  app: {
+    head: {
+      htmlAttrs: { lang: 'pt-BR' },
+      title: 'Rodrigo Rodrigues — Desenvolvedor Front-end',
+      meta: [
+        {
+          name: 'description',
+          content: 'Portfólio de Rodrigo Rodrigues, desenvolvedor front-end.'
+        }
+      ]
+    }
+  }
+});

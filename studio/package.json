@@ -1,0 +1,28 @@
+{
+  "name": "rodrigo-portfolio-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "node scripts/build-isolated.mjs",
+    "typecheck": "tsc --noEmit",
+    "deploy": "sanity deploy",
+    "seed": "node --experimental-strip-types scripts/seed-projects.ts",
+    "build:direct": "sanity build"
+  },
+  "engines": {
+    "node": ">=22.21"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanity": "7.0.0",
+    "styled-components": "6.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -8,3 +8,7 @@
   <SectionContactForm />
   <LayoutFooter />
 </template>
+
+<script setup>
+useHead({ link: [{ rel: 'canonical', href: 'https://rodrigors.dev/' }] });
+</script>

@@ -28,7 +28,7 @@
       </div>
 
       <div class="contact__form-wrapper">
-        <form @submit.prevent="sendEmail" class="contact__form">
+        <form class="contact__form" @submit.prevent="sendEmail">
           <div
             :class="[
               'contact__group',
@@ -37,11 +37,11 @@
           >
             <span v-if="!nameValid" class="contact__error">Nome inválido</span>
             <input
+              id="name"
+              v-model="form.name"
               class="contact__input"
               placeholder="Seu Nome *"
               type="text"
-              id="name"
-              v-model="form.name"
               required
             />
             <div class="contact__bar"></div>
@@ -57,11 +57,11 @@
               >Email inválido</span
             >
             <input
+              id="email"
+              v-model="form.email"
               class="contact__input"
               placeholder="Seu Email *"
               type="email"
-              id="email"
-              v-model="form.email"
               required
             />
             <div class="contact__bar"></div>
@@ -77,10 +77,10 @@
               >Mensagem inválida</span
             >
             <textarea
-              class="contact__textarea"
-              placeholder="Sua Mensagem *"
               id="message"
               v-model="form.message"
+              class="contact__textarea"
+              placeholder="Sua Mensagem *"
               rows="5"
               required
             ></textarea>

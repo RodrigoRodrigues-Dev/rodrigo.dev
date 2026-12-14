@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { projects, fetchProjects } from '~/api/api';
 import { nextTick, onBeforeUnmount, onMounted } from 'vue';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+const { data: catalog } = await useProjects();
+const projects = computed(() => catalog.value?.projects ?? []);
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -49,7 +50,6 @@ const animateMarquee = () => {
 
 // ==================== LIFECYCLE ====================
 onMounted(async () => {
-  await fetchProjects();
   await nextTick();
 
   setupScrollAnimations();
@@ -71,6 +71,9 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="projects__grid">
+      <p v-if="!projects.length" role="status">
+        Projetos temporariamente indisponíveis.
+      </p>
       <UIProjectCard
         v-for="project in projects"
         :key="project.id"
