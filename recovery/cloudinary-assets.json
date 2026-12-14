@@ -1,0 +1,110 @@
+[
+  {
+    "name": "weather-page",
+    "url": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269224/portfolio/weather-page_xzwr9o.webp",
+    "status": "200 image/webp",
+    "sha256": "c0b7e4cb5e27250d4fd1d8214d07a6a5c445d0bf1cbefd6e0e47dadffb21ad4b",
+    "identical": true,
+    "width": 1912,
+    "height": 1976
+  },
+  {
+    "name": "nike-page",
+    "url": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269224/portfolio/nike-page_o6n4c2.webp",
+    "status": "200 image/webp",
+    "sha256": "728b461eab25041bd0bbfc80bb0ab68c1a0eeaf89797f0dbfd671a3d7d00085f",
+    "identical": true,
+    "width": 1912,
+    "height": 4398
+  },
+  {
+    "name": "weather-logo",
+    "url": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269224/portfolio/weather-logo_waxud2.webp",
+    "status": "200 image/webp",
+    "sha256": "cc1ef6c9b7a451ae69c66a5ee9d2ae34c0db90ef50057884cefaff7be235a0ad",
+    "identical": true,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "name": "weather-card",
+    "url": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269223/portfolio/weather-card_eromad.webp",
+    "status": "200 image/webp",
+    "sha256": "f9c560cb7a348f370e7aa8c4ff877a146d276af9092828727fe585503e521aaa",
+    "identical": true,
+    "width": 450,
+    "height": 500
+  },
+  {
+    "name": "nike-logo",
+    "url": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269223/portfolio/nike-logo_zjgjlz.webp",
+    "status": "200 image/webp",
+    "sha256": "51149446403df071a4101ec03fc2c09a8a0f5d005152e475cb53afa277c03bc2",
+    "identical": true,
+    "width": 1000,
+    "height": 1103
+  },
+  {
+    "name": "cooks-page",
+    "url": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269223/portfolio/cooks-page_jferyd.webp",
+    "status": "200 image/webp",
+    "sha256": "0bbb57a677478fac2b515c8b11894e7c7483a57c79dca174fd5fdb74a5d19c4d",
+    "identical": true,
+    "width": 1791,
+    "height": 5000
+  },
+  {
+    "name": "coin-page",
+    "url": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269223/portfolio/coin-page_rvxm1s.webp",
+    "status": "200 image/webp",
+    "sha256": "d55dd3d9344100986dce387ca60e01d2f3b34df697ed427c066ad28f53c0b27e",
+    "identical": true,
+    "width": 1912,
+    "height": 1290
+  },
+  {
+    "name": "nike-card",
+    "url": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269223/portfolio/nike-card_owsqke.webp",
+    "status": "200 image/webp",
+    "sha256": "bd2eb1e277f758611aef31efbd5b9877abe285e5b16e5af77addbe7db068965b",
+    "identical": true,
+    "width": 450,
+    "height": 500
+  },
+  {
+    "name": "cooks-card",
+    "url": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269223/portfolio/cooks-card_ja6yf8.webp",
+    "status": "200 image/webp",
+    "sha256": "aaed676a10986afac16a175e5684238d2d556d61fc1a1d987a0b6501e5721933",
+    "identical": true,
+    "width": 450,
+    "height": 500
+  },
+  {
+    "name": "coin-logo",
+    "url": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269222/portfolio/coin-logo_s2a1g7.webp",
+    "status": "200 image/webp",
+    "sha256": "d82bec8879a47ab0738b911b82671059657e6780fe590214dff5bf00d8febf4d",
+    "identical": true,
+    "width": 256,
+    "height": 256
+  },
+  {
+    "name": "cooks-logo",
+    "url": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269222/portfolio/cooks-logo_rax2jd.webp",
+    "status": "200 image/webp",
+    "sha256": "11b5d45967bb2ca5424d8529f2ac4323354b6d0cf996d80b41ce25face6a61b3",
+    "identical": true,
+    "width": 512,
+    "height": 507
+  },
+  {
+    "name": "coin-card",
+    "url": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269222/portfolio/coin-card_edase9.webp",
+    "status": "200 image/webp",
+    "sha256": "dec3afe9729a74739a7a8a7716562eab11cb71267ce06b9a1f14c9f9400a68b6",
+    "identical": true,
+    "width": 450,
+    "height": 500
+  }
+]

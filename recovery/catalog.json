@@ -17,9 +17,9 @@
         "description": "Gerenciamento de itens e produtos favoritos."
       }
     ],
-    "imageUrl": null,
-    "imagePageUrl": null,
-    "logoUrl": null,
+    "imageUrl": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269223/portfolio/nike-card_owsqke.webp",
+    "imagePageUrl": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269224/portfolio/nike-page_o6n4c2.webp",
+    "logoUrl": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269223/portfolio/nike-logo_zjgjlz.webp",
     "vercelUrl": "https://nike-vibe-shop.vercel.app/",
     "githubUrl": "https://github.com/RodrigoRodrigues-Dev/nike-clone",
     "technologies": [
@@ -40,10 +40,10 @@
         "icon": "simple-icons:sass"
       }
     ],
-    "provenance": "Reconstructed from public README/package.json, first Git commit, Vercel production domains and historical portfolio assets. IDs/order/categories/descriptions/route casing reconstructed, not original Mokky values.",
-    "status": "pending_cloudinary_and_review",
-    "imagePageWidth": null,
-    "imagePageHeight": null
+    "provenance": "Reconstructed from public README/package.json, first Git commit, Vercel production domains and historical portfolio assets. IDs/order/categories/descriptions/route casing reconstructed, not original Mokky values. URLs Cloudinary novas, upload autorizado e validado por SHA-256 (14/12/2026). Imagem de página de Nike/Cooks Delight: captura pública substituta aprovada para staging.",
+    "status": "approved_staging_cloudinary_verified",
+    "imagePageWidth": 1912,
+    "imagePageHeight": 4398
   },
   {
     "id": 2,
@@ -63,9 +63,9 @@
         "description": "Visualização e acompanhamento de ativos."
       }
     ],
-    "imageUrl": null,
-    "imagePageUrl": null,
-    "logoUrl": null,
+    "imageUrl": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269222/portfolio/coin-card_edase9.webp",
+    "imagePageUrl": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269223/portfolio/coin-page_rvxm1s.webp",
+    "logoUrl": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269222/portfolio/coin-logo_s2a1g7.webp",
     "vercelUrl": "https://coin-pulse-rodrigodev.vercel.app/",
     "githubUrl": "https://github.com/RodrigoRodrigues-Dev/coin-pulse",
     "technologies": [
@@ -90,10 +90,10 @@
         "icon": "simple-icons:chartdotjs"
       }
     ],
-    "provenance": "Reconstructed from public README/package.json, first Git commit, Vercel production domains and historical portfolio assets. IDs/order/categories/descriptions/route casing reconstructed, not original Mokky values.",
-    "status": "pending_cloudinary_and_review",
-    "imagePageWidth": null,
-    "imagePageHeight": null
+    "provenance": "Reconstructed from public README/package.json, first Git commit, Vercel production domains and historical portfolio assets. IDs/order/categories/descriptions/route casing reconstructed, not original Mokky values. URLs Cloudinary novas, upload autorizado e validado por SHA-256 (14/12/2026); imagens recuperadas do acervo GitHub.",
+    "status": "approved_staging_cloudinary_verified",
+    "imagePageWidth": 1912,
+    "imagePageHeight": 1290
   },
   {
     "id": 3,
@@ -113,9 +113,9 @@
         "description": "Condições atuais e informações meteorológicas."
       }
     ],
-    "imageUrl": null,
-    "imagePageUrl": null,
-    "logoUrl": null,
+    "imageUrl": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269223/portfolio/weather-card_eromad.webp",
+    "imagePageUrl": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269224/portfolio/weather-page_xzwr9o.webp",
+    "logoUrl": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269224/portfolio/weather-logo_waxud2.webp",
     "vercelUrl": "https://weather-app-rodrigodev.vercel.app/",
     "githubUrl": "https://github.com/RodrigoRodrigues-Dev/weather-app",
     "technologies": [
@@ -132,10 +132,10 @@
         "icon": "simple-icons:axios"
       }
     ],
-    "provenance": "Reconstructed from public README/package.json, first Git commit, Vercel production domains and historical portfolio assets. IDs/order/categories/descriptions/route casing reconstructed, not original Mokky values.",
-    "status": "pending_cloudinary_and_review",
-    "imagePageWidth": null,
-    "imagePageHeight": null
+    "provenance": "Reconstructed from public README/package.json, first Git commit, Vercel production domains and historical portfolio assets. IDs/order/categories/descriptions/route casing reconstructed, not original Mokky values. URLs Cloudinary novas, upload autorizado e validado por SHA-256 (14/12/2026); imagens recuperadas do acervo GitHub.",
+    "status": "approved_staging_cloudinary_verified",
+    "imagePageWidth": 1912,
+    "imagePageHeight": 1976
   },
   {
     "id": 4,
@@ -155,9 +155,9 @@
         "description": "Ingredientes, medidas e instruções da receita."
       }
     ],
-    "imageUrl": null,
-    "imagePageUrl": null,
-    "logoUrl": null,
+    "imageUrl": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269223/portfolio/cooks-card_ja6yf8.webp",
+    "imagePageUrl": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269223/portfolio/cooks-page_jferyd.webp",
+    "logoUrl": "https://res.cloudinary.com/dbs7ev5az/image/upload/v1797269222/portfolio/cooks-logo_rax2jd.webp",
     "vercelUrl": "https://cooks-delight-rodrigodev.vercel.app/",
     "githubUrl": "https://github.com/RodrigoRodrigues-Dev/cooks-delight",
     "technologies": [
@@ -178,9 +178,9 @@
         "icon": "simple-icons:styledcomponents"
       }
     ],
-    "provenance": "Reconstructed from public README/package.json, first Git commit, Vercel production domains and historical portfolio assets. IDs/order/categories/descriptions/route casing reconstructed, not original Mokky values.",
-    "status": "pending_cloudinary_and_review",
-    "imagePageWidth": null,
-    "imagePageHeight": null
+    "provenance": "Reconstructed from public README/package.json, first Git commit, Vercel production domains and historical portfolio assets. IDs/order/categories/descriptions/route casing reconstructed, not original Mokky values. URLs Cloudinary novas, upload autorizado e validado por SHA-256 (14/12/2026). Imagem de página de Nike/Cooks Delight: captura pública substituta aprovada para staging.",
+    "status": "approved_staging_cloudinary_verified",
+    "imagePageWidth": 1791,
+    "imagePageHeight": 5000
   }
 ]
